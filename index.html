@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>C.A.R.E. — Clinical Research Coordination Collective</title>
+<meta name="description" content="C.A.R.E. — Compliance · Accuracy · Rigor · Ethics. Clinical research coordination open source collective.">
+<style>
+  :root{--bg:#070b16;--bg2:#0d1424;--card:rgba(255,255,255,.035);--card-h:rgba(255,255,255,.06);--border:rgba(255,255,255,.09);--text:#e8edf5;--muted:#93a1b8;--green:#3fb950;--emerald:#2ea043;--cyan:#39d0d8;--blue:#58a6ff;--purple:#bc8cff;--amber:#e3b341}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",Arial,sans-serif;line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  .bg-grid{position:fixed;inset:0;z-index:-2;background-image:linear-gradient(rgba(255,255,255,.022) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.022) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse at 50% 0%,#000 0%,transparent 78%)}
+  .orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:-1;opacity:.45;pointer-events:none}
+  .orb.a{width:440px;height:440px;background:#166534;top:-150px;left:-120px}
+  .orb.b{width:380px;height:380px;background:#134e4a;top:35%;right:-150px}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  a{color:inherit;text-decoration:none}
+  section{padding:88px 0;position:relative;scroll-margin-top:64px}
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(7,11,22,.72);border-bottom:1px solid var(--border)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;font-size:18px;letter-spacing:.5px}
+  .logo span{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:24px;font-size:14px;color:var(--muted)}
+  .nav-links a:hover{color:var(--green)}
+  @media(max-width:820px){.nav-links{display:none}}
+  .lang-switch{position:fixed;top:14px;right:18px;z-index:100;display:flex;gap:2px;padding:3px;border-radius:100px;background:rgba(255,255,255,.06);border:1px solid var(--border);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 4px 20px rgba(0,0,0,.3)}
+  .lang-switch button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:750;letter-spacing:.5px;padding:6px 15px;border-radius:100px;cursor:pointer;transition:.25s;white-space:nowrap}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button.active{background:linear-gradient(100deg,var(--emerald),var(--cyan));color:#04120a;box-shadow:0 2px 12px rgba(46,160,67,.4)}
+  .hero{min-height:100vh;display:flex;align-items:center;position:relative;padding-top:70px}
+  .hero .wrap{width:100%}
+  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--green);border:1px solid rgba(63,185,80,.35);background:rgba(63,185,80,.08);padding:6px 14px;border-radius:100px;margin-bottom:26px}
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green);animation:pulse 2s infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+  .hero h1{font-size:clamp(42px,7vw,76px);line-height:1.1;font-weight:850;letter-spacing:-1.5px}
+  .hero h1 .grad{background:linear-gradient(100deg,var(--green) 0%,var(--cyan) 50%,var(--blue) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+  @keyframes shine{to{background-position:200% center}}
+  .type-line{font-size:clamp(17px,3vw,28px);font-weight:700;color:var(--text);margin-top:18px;min-height:42px}
+  .type-line .cursor{color:var(--green);animation:blink 1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero p.desc{color:var(--muted);font-size:17px;max-width:680px;margin-top:24px}
+  .hero-actions{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:10px;font-weight:650;font-size:15px;transition:.25s}
+  .btn.primary{background:linear-gradient(100deg,var(--emerald),var(--cyan));color:#04120a;box-shadow:0 8px 30px rgba(46,160,67,.3)}
+  .btn.primary:hover{transform:translateY(-3px);box-shadow:0 12px 40px rgba(46,160,67,.45)}
+  .btn.ghost{border:1px solid var(--border);background:var(--card);color:var(--text)}
+  .btn.ghost:hover{border-color:var(--green);background:var(--card-h);transform:translateY(-3px)}
+  .socials{display:flex;gap:16px;margin-top:30px}
+  .socials a{min-width:42px;height:42px;padding:0 12px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--muted);font-size:14px;transition:.25s}
+  .socials a:hover{color:var(--green);border-color:var(--green);transform:translateY(-3px)}
+  .scroll-hint{position:absolute;bottom:32px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:12px;letter-spacing:2px;animation:bob 2s ease-in-out infinite}
+  @keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,10px)}}
+  .sec-head{margin-bottom:48px}
+  .sec-tag{color:var(--green);font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+  .sec-title{font-size:clamp(28px,4vw,40px);font-weight:800;margin-top:8px}
+  .sec-title em{font-style:normal;color:var(--muted);font-weight:400;font-size:.55em;margin-left:10px}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+  @media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+  .about-text p{color:var(--muted);font-size:16px;margin-bottom:18px}
+  .about-text p b{color:var(--text)}
+  .quote{border-left:3px solid var(--cyan);padding:6px 0 6px 20px;margin:26px 0;color:var(--text);font-style:italic;font-size:17px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;transition:.25s}
+  .stat:hover{background:var(--card-h);border-color:var(--green);transform:translateY(-4px)}
+  .stat .num{font-size:40px;font-weight:850;line-height:1.1;background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .num .suffix{font-size:.5em;-webkit-text-fill-color:var(--cyan)}
+  .stat .num .cnt{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .lbl{color:var(--muted);font-size:13px;margin-top:6px}
+  .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:820px){.skills{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:28px;transition:.3s;position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;inset:0;border-radius:16px;padding:1px;background:linear-gradient(140deg,var(--green),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:.3s}
+  .card:hover{transform:translateY(-6px);background:var(--card-h)} .card:hover::before{opacity:1}
+  .card .ico{font-size:30px;margin-bottom:14px}
+  .card h3{font-size:18px;margin-bottom:6px}
+  .card .sub{color:var(--muted);font-size:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:12px;color:var(--cyan);border:1px solid rgba(57,208,216,.25);background:rgba(57,208,216,.07);padding:4px 10px;border-radius:6px}
+  .philosophy{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:820px){.philosophy{grid-template-columns:1fr}}
+  .phil{display:flex;gap:18px;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;transition:.25s}
+  .phil:hover{background:var(--card-h);transform:translateY(-4px)}
+  .phil .n{font-size:26px;flex-shrink:0} .phil h4{font-size:16px;margin-bottom:4px} .phil p{color:var(--muted);font-size:14px}
+  .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:820px){.projects{grid-template-columns:1fr}}
+  .proj{display:block;color:inherit;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;transition:.3s;position:relative}
+  .proj:hover{transform:translateY(-6px);border-color:var(--cyan);background:var(--card-h);box-shadow:0 16px 50px rgba(57,208,216,.1)}
+  .proj .ptop{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .proj h3{font-size:19px} .proj .arrow{color:var(--muted);transition:.25s}
+  .proj:hover .arrow{color:var(--cyan);transform:translate(3px,-3px)}
+  .proj p{color:var(--muted);font-size:14px}
+  .proj .kw{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .kw span{font-size:11px;color:var(--muted);background:rgba(255,255,255,.05);padding:3px 9px;border-radius:5px}
+  .proj .cta{display:inline-block;margin-top:16px;font-size:13px;font-weight:650;color:var(--cyan)}
+  .proj:hover .cta{text-decoration:underline}
+  .timeline{max-width:760px;margin:0 auto;position:relative}
+  .timeline::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--green),var(--cyan),transparent)}
+  .tl{display:flex;gap:24px;margin-bottom:34px;position:relative}
+  .tl .node{width:38px;height:38px;border-radius:50%;background:var(--bg2);border:2px solid var(--green);display:grid;place-items:center;flex-shrink:0;z-index:1;font-size:16px}
+  .tl:nth-child(2) .node{border-color:var(--cyan)} .tl:nth-child(3) .node{border-color:var(--blue)} .tl:nth-child(4) .node{border-color:var(--purple)}
+  .tl .yr{color:var(--green);font-size:13px;font-weight:700;letter-spacing:1px}
+  .tl h4{font-size:17px;margin:4px 0} .tl p{color:var(--muted);font-size:14px}
+  footer{border-top:1px solid var(--border);padding:44px 0;text-align:center;color:var(--muted);font-size:14px}
+  footer .big{font-size:20px;font-weight:800;color:var(--text);margin-bottom:8px}
+  footer .big span{background:linear-gradient(90deg,var(--green),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.show{opacity:1;transform:none}
+
+
+  .hero-logo{width:min(420px,80vw);filter:drop-shadow(0 12px 40px rgba(63,185,80,.25));margin-bottom:26px}
+  .motto{font-size:clamp(15px,2.4vw,22px);color:var(--cyan);letter-spacing:3px;font-weight:700;margin-top:6px}
+  .motto-cn{font-size:clamp(13px,2vw,17px);color:var(--muted);letter-spacing:2px;margin-top:6px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  @media(max-width:820px){.grid3,.grid2{grid-template-columns:1fr}}
+  .quote-big{font-size:clamp(18px,2.6vw,26px);line-height:1.6;color:var(--text);font-style:italic;
+    border-left:3px solid var(--green);padding:10px 0 10px 24px;margin:24px 0;max-width:820px}
+  .quote-by{color:var(--muted);font-size:14px;font-style:normal;margin-top:10px}
+  .princ{border-left:3px solid var(--cyan);padding:2px 0 2px 20px;margin:4px 0 24px}
+  .princ h4{font-size:19px;margin-bottom:4px}
+  .princ .cn{color:var(--green);font-size:14px;font-weight:700;margin-left:10px}
+  .princ p{color:var(--muted);font-size:15px}
+  table.数据表{width:100%;border-collapse:collapse;font-size:15px}
+  table.tbl{width:100%;border-collapse:collapse;font-size:15px}
+  table.tbl th,table.tbl td{border:1px solid var(--border);padding:12px 16px;text-align:left;vertical-align:top}
+  table.tbl th{color:var(--cyan);font-weight:700;background:rgba(57,208,216,.05)}
+  table.tbl td{color:var(--muted)}
+  table.tbl td b{color:var(--text)}
+  .chip{display:inline-block;font-size:12px;color:var(--cyan);border:1px solid rgba(57,208,216,.25);
+    background:rgba(57,208,216,.07);padding:4px 10px;border-radius:6px;margin:3px}
+  .checklist{list-style:none;padding:0}
+  .checklist li{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--border);
+    border-radius:10px;background:var(--card);margin-bottom:10px;transition:.2s}
+  .checklist li:hover{background:var(--card-h);border-color:var(--green)}
+  .checklist .box{width:20px;height:20px;border:2px solid var(--green);border-radius:5px;flex-shrink:0;margin-top:3px}
+  .checklist .box.on{background:var(--green);position:relative}
+  .checklist .box.on::after{content:"✓";position:absolute;left:2px;top:-3px;color:#04120a;font-weight:900}
+  .checklist .t{color:var(--text);font-size:15px}
+  .checklist .d{color:var(--muted);font-size:13px;margin-top:3px}
+  .note{background:rgba(227,179,65,.07);border:1px solid rgba(227,179,65,.25);border-radius:10px;
+    padding:14px 18px;color:var(--amber);font-size:14px;margin:16px 0}
+  .pill{display:inline-block;font-size:12px;font-weight:700;padding:4px 12px;border-radius:100px;
+    background:rgba(63,185,80,.1);border:1px solid rgba(63,185,80,.3);color:var(--green);margin:3px}
+  .kv{display:grid;grid-template-columns:160px 1fr;gap:10px 20px;font-size:15px;margin:12px 0}
+  .kv .k{color:var(--cyan);font-weight:700}
+  .kv .v{color:var(--muted)}
+  @media(max-width:820px){.kv{grid-template-columns:1fr}}
+  .back{display:inline-block;color:var(--green);font-size:14px;margin-bottom:20px}
+</style></head>
+<body data-page="orghome">
+<div class="bg-grid"></div><div class="orb a"></div><div class="orb b"></div>
+<div class="lang-switch" role="group" aria-label="Language">
+  <button type="button" data-lang="en" class="active" onclick="setLang('en')">EN</button>
+  <button type="button" data-lang="zh" onclick="setLang('zh')">中文</button>
+</div>
+<nav><div class="wrap"><div class="logo">C.A.R.E.<span> · Clinical Research</span></div>
+<div class="nav-links"><a href="#mission" data-i18n="nav_mission">Mission</a>
+<a href="#protocol" data-i18n="nav_protocol">Protocol</a>
+<a href="#toolbox" data-i18n="nav_toolbox">Toolbox</a>
+<a href="#projects" data-i18n="nav_projects">Projects</a>
+<a href="#join" data-i18n="nav_join">Join</a></div></div></nav>
+<section class="hero"><div class="wrap" style="text-align:center">
+<img class="hero-logo" src="care-logo.svg" alt="C.A.R.E. logo" />
+<div class="motto" data-i18n="hero_motto">Compliance · Accuracy · Rigor · Ethics</div>
+<div class="motto-cn" data-i18n="hero_motto_cn">合规 · 精准 · 严谨 · 伦理</div>
+<p class="desc" style="margin:22px auto 0" data-i18n="hero_desc">An open collective for clinical research coordination — turning regulatory requirements into everyday habits, and evidence into something you can trust.</p>
+<div class="hero-actions" style="justify-content:center"><a href="#projects" class="btn primary" data-i18n="hero_btn1">Explore Projects</a><a href="#mission" class="btn ghost" data-i18n="hero_btn2">Our Mission</a></div>
+<div class="scroll-hint">SCROLL ↓</div>
+</div></section>
+
+<section id="mission"><div class="wrap">
+<div class="sec-head reveal"><div class="sec-tag" data-i18n="mission_tag">01 / Mission</div><h2 class="sec-title"><span data-i18n="mission_title">The Integrity of Evidence</span> <em data-i18n="mission_sub">Why We Exist</em></h2></div>
+<div class="quote-big reveal" data-i18n="mission_quote">"The history of a clinical trial is written in its data — and the first duty of that data is to tell the truth about a human being."<div class="quote-by" data-i18n="mission_by">— Adapted from the spirit of the Declaration of Helsinki</div></div>
+<div class="about-text reveal" style="max-width:860px">
+<p data-i18n="mission_p1">In a research culture that rewards speed and headline results, <b>C.A.R.E.</b> stands for the quiet discipline that makes evidence trustworthy. We build open, practical tools for the people who ensure every consent is genuine, every visit is traceable, and every data point can withstand an audit.</p>
+<p data-i18n="mission_p2">We do not chase novelty for its own sake. We translate regulations into checklists, SOPs, and workflows that people actually follow — and share them openly, so that better trials are not the privilege of a few.</p>
+<div class="grid3" style="margin-top:28px">
+<div class="card reveal"><div class="ico">🛡️</div><h3 data-i18n="mp1t">We Protect</h3><div class="sub" data-i18n="mp1s">Subject safety, rights, and dignity — always first.</div></div>
+<div class="card reveal"><div class="ico">🔍</div><h3 data-i18n="mp2t">We Uphold</h3><div class="sub" data-i18n="mp2s">Data integrity and full traceability — the lifeblood of research.</div></div>
+<div class="card reveal"><div class="ico">🛠️</div><h3 data-i18n="mp3t">We Build</h3><div class="sub" data-i18n="mp3s">Open tools for CRCs, from public standards and synthetic data only.</div></div>
+</div></div>
+</div></section>
+
+<section id="protocol"><div class="wrap">
+<div class="sec-head reveal"><div class="sec-tag" data-i18n="protocol_tag">02 / Protocol</div><h2 class="sec-title"><span data-i18n="protocol_title">Four Principles</span> <em data-i18n="protocol_sub">The C.A.R.E. Code</em></h2></div>
+<div class="princ reveal"><h4>0x01 · COMPLIANCE <span class="cn" data-i18n="pr1cn">合规</span></h4><p data-i18n="pr1">GCP and ICH-GCP are the baseline, not the ceiling. We turn regulations into checklists, SOPs, and workflows that people actually follow.</p></div>
+<div class="princ reveal"><h4>0x02 · ACCURACY <span class="cn" data-i18n="pr2cn">精准</span></h4><p data-i18n="pr2">Every visit window, every query, every data point must be correct at the source. Accuracy is designed in, not inspected in.</p></div>
+<div class="princ reveal"><h4>0x03 · RIGOR <span class="cn" data-i18n="pr3cn">严谨</span></h4><p data-i18n="pr3">Standardized processes plus continuous improvement build quality into each step. We prefer reproducible systems over heroic effort.</p></div>
+<div class="princ reveal"><h4>0x04 · ETHICS <span class="cn" data-i18n="pr4cn">伦理</span></h4><p data-i18n="pr4">Informed consent must be understood, not merely signed. Subject welfare outranks timelines, targets, and convenience.</p></div>
+</div></section>
+
+<section id="toolbox"><div class="wrap">
+<div class="sec-head reveal"><div class="sec-tag" data-i18n="toolbox_tag">03 / Toolbox</div><h2 class="sec-title"><span data-i18n="toolbox_title">What We Work With</span> <em data-i18n="toolbox_sub">Domains</em></h2></div>
+<div class="grid3">
+<div class="card reveal"><div class="ico">📋</div><h3 data-i18n="tb1t">Operations</h3><div class="sub" data-i18n="tb1s">Protocol execution & site management</div><div class="tags"><span class="tag" data-i18n="tb1a">Visit Scheduling</span><span class="tag" data-i18n="tb1b">Site Activation</span><span class="tag" data-i18n="tb1c">Closure</span></div></div>
+<div class="card reveal"><div class="ico">👥</div><h3 data-i18n="tb2t">Subject Management</h3><div class="sub" data-i18n="tb2s">Full-cycle subject care</div><div class="tags"><span class="tag" data-i18n="tb2a">Recruitment</span><span class="tag" data-i18n="tb2b">Informed Consent</span><span class="tag" data-i18n="tb2c">Retention</span></div></div>
+<div class="card reveal"><div class="ico">🗂️</div><h3 data-i18n="tb3t">Data Quality</h3><div class="sub" data-i18n="tb3s">Integrity by design</div><div class="tags"><span class="tag" data-i18n="tb3a">EDC / eCRF</span><span class="tag" data-i18n="tb3b">SDV</span><span class="tag" data-i18n="tb3c">ALCOA+</span></div></div>
+<div class="card reveal"><div class="ico">⚖️</div><h3 data-i18n="tb4t">Regulatory</h3><div class="sub" data-i18n="tb4s">Audit-ready at every step</div><div class="tags"><span class="tag" data-i18n="tb4a">GCP / ICH-GCP</span><span class="tag" data-i18n="tb4b">Ethics</span><span class="tag" data-i18n="tb4c">NMPA</span></div></div>
+<div class="card reveal"><div class="ico">📑</div><h3 data-i18n="tb5t">Safety Reporting</h3><div class="sub" data-i18n="tb5s">AE / SAE obligations</div><div class="tags"><span class="tag" data-i18n="tb5a">AE / SAE</span><span class="tag" data-i18n="tb5b">Timelines</span><span class="tag" data-i18n="tb5c">SUSAR</span></div></div>
+<div class="card reveal"><div class="ico">🐍</div><h3 data-i18n="tb6t">Tooling</h3><div class="sub" data-i18n="tb6s">Open & reproducible</div><div class="tags"><span class="tag" data-i18n="tb6a">Python</span><span class="tag" data-i18n="tb6b">Static Web</span><span class="tag" data-i18n="tb6c">Synthetic Data</span></div></div>
+</div></div></section>
+
+<section id="projects"><div class="wrap">
+<div class="sec-head reveal"><div class="sec-tag" data-i18n="projects_tag">04 / Projects</div><h2 class="sec-title"><span data-i18n="projects_title">Active Deployments</span> <em data-i18n="projects_sub">Open Source</em></h2>
+<p style="color:var(--muted);font-size:14px;margin-top:14px" data-i18n="projects_note">All bilingual (EN / 中文), built from public standards and synthetic data only.</p></div>
+<div class="projects">
+<a href="https://care-crc.github.io/clinical-trial-glossary/" class="proj reveal"><div class="ptop"><h3 data-i18n="pj1t">Clinical Research Glossary</h3><span class="arrow">↗</span></div><p data-i18n="pj1d">112 bilingual trial terms across 7 categories — searchable, filterable, with practical notes for CRCs.</p><div class="kw"><span data-i18n="pj1k0">112 Terms</span><span data-i18n="pj1k1">Bilingual</span><span data-i18n="pj1k2">Reference</span></div><span class="cta" data-i18n="cta">Open project →</span></a>
+<a href="https://care-crc.github.io/visit-window-calculator/" class="proj reveal"><div class="ptop"><h3 data-i18n="pj2t">Visit Window Calculator</h3><span class="arrow">↗</span></div><p data-i18n="pj2d">A zero-dependency Python CLI that computes protocol visit windows and flags out-of-window visits.</p><div class="kw"><span data-i18n="pj2k0">Python</span><span data-i18n="pj2k1">CLI</span><span data-i18n="pj2k2">GCP</span></div><span class="cta" data-i18n="cta">Open project →</span></a>
+<a href="https://care-crc.github.io/trial-dashboard-demo/" class="proj reveal"><div class="ptop"><h3 data-i18n="pj3t">Trial Operations Dashboard</h3><span class="arrow">↗</span></div><p data-i18n="pj3d">An interactive, fully synthetic Phase III monitoring dashboard with an EN / 中文 toggle.</p><div class="kw"><span data-i18n="pj3k0">Plotly</span><span data-i18n="pj3k1">Dashboard</span><span data-i18n="pj3k2">Synthetic</span></div><span class="cta" data-i18n="cta">Open project →</span></a>
+<a href="https://care-crc.github.io/gcp-inspection-checklist/" class="proj reveal"><div class="ptop"><h3 data-i18n="pj4t">GCP Inspection Checklist</h3><span class="arrow">↗</span></div><p data-i18n="pj4d">A practical, printable readiness checklist mapped to public GCP / NMPA inspection themes.</p><div class="kw"><span data-i18n="pj4k0">Inspection</span><span data-i18n="pj4k1">Checklist</span><span data-i18n="pj4k2">GCP</span></div><span class="cta" data-i18n="cta">Open project →</span></a>
+<a href="https://care-crc.github.io/crc-sop-templates/" class="proj reveal"><div class="ptop"><h3 data-i18n="pj5t">CRC SOP Templates</h3><span class="arrow">↗</span></div><p data-i18n="pj5d">An editable library of standard operating procedure templates for clinical trial coordination.</p><div class="kw"><span data-i18n="pj5k0">SOP</span><span data-i18n="pj5k1">Templates</span><span data-i18n="pj5k2">Quality</span></div><span class="cta" data-i18n="cta">Open project →</span></a>
+<a href="https://care-crc.github.io/ae-sae-reporting/" class="proj reveal"><div class="ptop"><h3 data-i18n="pj6t">AE / SAE Reporting Guide</h3><span class="arrow">↗</span></div><p data-i18n="pj6d">A quick-reference guide and timeline tool for adverse event reporting obligations.</p><div class="kw"><span data-i18n="pj6k0">AE / SAE</span><span data-i18n="pj6k1">Timeline</span><span data-i18n="pj6k2">Safety</span></div><span class="cta" data-i18n="cta">Open project →</span></a>
+<a href="https://care-crc.github.io/data-integrity-resources/" class="proj reveal"><div class="ptop"><h3 data-i18n="pj7t">Data Integrity Resources</h3><span class="arrow">↗</span></div><p data-i18n="pj7d">An indexed guide to ALCOA+ principles and public data-integrity guidance.</p><div class="kw"><span data-i18n="pj7k0">ALCOA+</span><span data-i18n="pj7k1">Resources</span><span data-i18n="pj7k2">GCP</span></div><span class="cta" data-i18n="cta">Open project →</span></a>
+</div></div></section>
+
+<section id="join"><div class="wrap" style="text-align:center">
+<div class="sec-head reveal" style="margin-bottom:24px"><div class="sec-tag" data-i18n="join_tag">05 / Join</div><h2 class="sec-title" data-i18n="join_title">Join the Front</h2></div>
+<p class="reveal" style="color:var(--muted);font-size:16px;max-width:680px;margin:0 auto 20px" data-i18n="join_desc">We welcome collaborators who care about evidence, compliance, and the people behind the data. Explore the repositories, open an issue, or contribute.</p>
+<div class="hero-actions reveal" style="justify-content:center"><a href="https://github.com/CARE-CRC" class="btn primary" data-i18n="join_btn1">Browse on GitHub</a><a href="https://github.com/CARE-CRC/.github" class="btn ghost" data-i18n="join_btn2">Read the Protocol</a></div>
+<p class="reveal" style="color:var(--muted);font-size:14px;margin-top:32px" data-i18n="join_slogan">Care as Root, Evidence as Proof · 以关怀为根，以证据为证</p>
+</div></section>
+
+<footer><div class="wrap">
+<div class="big">Care as <span>Root</span>, Evidence as <span>Proof</span></div>
+<div>© 2026 <span data-i18n="org_name">C.A.R.E.</span> · <span data-i18n="foot_note">Dedicated to subject safety and data integrity.</span></div>
+<div style="margin-top:14px"><a href="https://github.com/CARE-CRC" style="color:var(--green)">GitHub</a> · <a href="https://care-crc.github.io/" style="color:var(--muted)" data-i18n="foot_home">Organization Home ↑</a></div>
+</div></footer>
+<script>
+var obs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');obs.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.reveal').forEach(function(n){obs.observe(n)});
+setTimeout(function(){document.querySelectorAll('.reveal:not(.show)').forEach(function(n){n.classList.add('show')})},4000);
+// checklist toggle
+document.querySelectorAll('.checklist .box').forEach(function(b){b.addEventListener('click',function(){b.classList.toggle('on')})});
+</script>
+<script src="i18n.js"></script>
+</body></html>
